@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+
+# Everything under data/ is produced at run time and is not tracked, with the
+# three exceptions listed below: the shipped genome cache and the two qPrimer
+# tables that the qPrimer tab reads.
+data/**
+!data/hg38_2026-11-25.json
+!data/_qprimer/
+!data/_qprimer/qprimer_db_0604.csv
+!data/_qprimer/qprimer_p3_df.csv
+
+# reference data downloaded at runtime (never commit)
+hgnc/*.json
+hgnc/.env
+
+# local config
+.env
+
+# editors / OS
+.DS_Store
+*.bak
+*.swp

@@ -1,0 +1,28 @@
+services:
+  shiny:
+    build: .
+    container_name: primer_design_tool_shiny
+    restart: always
+    ports:
+      - "8000:8000"
+
+    # Working directory is the project root: backend/app/tools imports resolve
+    # against it, and the project is deliberately not pip-installable.
+    working_dir: /primer_design_tool
+
+    environment:
+      PRIMER_DATA_DIR: /primer_design_tool/data
+
+    # ALL runtime artifacts (genome cache, per-gene outputs, logs and the
+    # hgnc/biomart/panelapp reference caches) live under ./data, so a single
+    # mount keeps them persistent across container restarts.
+    volumes:
+      - ./data:/primer_design_tool/data
+
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/PrimerTool/', timeout=5).status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

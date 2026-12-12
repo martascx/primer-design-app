@@ -1,0 +1,28 @@
+Dockerfile
+docker-compose.yml
+
+__pycache__/
+*.pyc
+*.pyo
+
+# runtime artifacts: only the shipped genome cache and the qPrimer table that
+# the per-gene browser reads are baked into the image; the rest is created at
+# run time under data/
+data/**
+!data/hg38_2026-11-25.json
+!data/_qprimer/
+!data/_qprimer/qprimer_db_0604.csv
+!data/_qprimer/qprimer_p3_df.csv
+
+# reference data downloaded at build/run time
+hgnc/*.json
+hgnc/.env
+.env
+
+# editors / VCS
+.git/
+.gitignore
+.vscode/
+.DS_Store
+*.bak
+*.swp
