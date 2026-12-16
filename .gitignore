@@ -8,7 +8,6 @@ __pycache__/
 # three exceptions listed below: the shipped genome cache and the two qPrimer
 # tables that the qPrimer tab reads.
 data/**
-!data/hg38_2026-11-25.json
 !data/_qprimer/
 !data/_qprimer/qprimer_db_0604.csv
 !data/_qprimer/qprimer_p3_df.csv
